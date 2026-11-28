@@ -220,7 +220,7 @@ export function getChatReply(
     case "purchase-guide":
       return {
         text:
-          "Elegí un videojuego del catálogo, agregalo al carrito y, al terminar, iniciá sesión para continuar al checkout. Es una compra de demostración: no se realizan cobros reales.",
+          "Elegí un videojuego del catálogo, agregalo al carrito y, al terminar, iniciá sesión para continuar al checkout.",
         action: catalogAction,
         options: [
           purchaseOptions[1],
@@ -259,7 +259,7 @@ export function getChatReply(
     case "payment-details":
       return {
         text:
-          "El checkout simula un pago con tarjeta para fines académicos. No procesa pagos ni realiza cobros reales.",
+          "En el checkout completás los datos solicitados para confirmar tu pedido.",
         action: protectedAction(isAuthenticated, "Continuar al checkout", "/checkout"),
         options: [
           paymentOptions[0],

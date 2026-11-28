@@ -10,7 +10,7 @@ export const seedUsers: User[] = [
   },
   {
     id: "2",
-    name: "Test User",
+    name: "Usuario Gamer",
     email: "user@ecommercegamer.com",
     password: "User123!",
     role: "user",

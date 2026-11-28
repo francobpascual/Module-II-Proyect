@@ -4,7 +4,6 @@ import {
   Trash2,
   ArrowLeft,
   ArrowRight,
-  ShieldCheck,
 } from "lucide-react";
 import { useAuth } from "../../hooks/useAuth";
 import { useCart } from "../../hooks/useCart";
@@ -177,11 +176,6 @@ export default function CartPage() {
                 <ArrowRight size={20} />
               </button>
 
-              <p className="cart-page__security">
-                <ShieldCheck size={18} />
-                Compra simulada con fines educativos.
-                No se realizarán cobros reales.
-              </p>
             </aside>
           </div>
         )}

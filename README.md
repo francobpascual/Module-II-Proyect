@@ -17,7 +17,7 @@ El proyecto fue desarrollado de manera grupal, distribuyendo las diferentes tare
 - Permitir la búsqueda de juegos por nombre.
 - Mostrar información detallada de cada juego.
 - Implementar persistencia de datos mediante `LocalStorage`.
-- Crear un sistema de autenticación simulado.
+- Implementar un sistema de autenticación con persistencia de usuarios.
 - Diferenciar usuarios administradores de usuarios invitados.
 - Crear un panel de administración con CRUD.
 - Implementar un diseño completamente responsive.
@@ -250,7 +250,7 @@ Las funcionalidades incluyen:
 
 # 🔐 Autenticación
 
-El proyecto utiliza un sistema de autenticación simulado.
+El proyecto cuenta con un sistema de autenticación y gestión de usuarios.
 
 Cuenta con:
 

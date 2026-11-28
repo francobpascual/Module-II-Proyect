@@ -51,8 +51,7 @@ function AdminUserManagement() {
           "not-admin": "Solo un administrador puede eliminar usuarios.",
           "not-found": "No se encontró el usuario seleccionado.",
           "self-delete": "No podés eliminar tu propia cuenta.",
-          "protected-account":
-            "Esta cuenta de demostración está protegida para las pruebas.",
+          "protected-account": "Esta cuenta está protegida y no se puede eliminar.",
         } satisfies Record<typeof result.reason, string>;
         setDeleteError(messages[result.reason]);
         return;
@@ -202,7 +201,7 @@ function AdminUserManagement() {
                             user.id === currentUser?.id
                               ? "No podés eliminar tu propia cuenta"
                               : protectedUser
-                                ? "Cuenta de demostración protegida"
+                                ? "Cuenta protegida"
                                 : `Eliminar a ${user.name}`
                           }
                           aria-label={`Eliminar usuario ${user.name}`}
@@ -257,7 +256,7 @@ function AdminUserManagement() {
                         user.id === currentUser?.id
                           ? "No podés eliminar tu propia cuenta"
                           : protectedUser
-                            ? "Cuenta de demostración protegida"
+                            ? "Cuenta protegida"
                             : `Eliminar a ${user.name}`
                       }
                       className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-red-600/70 px-3 py-2 text-sm font-medium text-red-400 transition hover:bg-red-600 hover:text-white disabled:cursor-not-allowed disabled:border-zinc-700 disabled:text-zinc-600 disabled:hover:bg-transparent disabled:hover:text-zinc-600"
@@ -272,13 +271,6 @@ function AdminUserManagement() {
           </ul>
         </>
       )}
-
-      <p className="mt-5 border-t border-zinc-800 pt-4 text-xs leading-relaxed text-zinc-500">
-        Uso académico: las cuentas, contraseñas y roles se guardan en LocalStorage
-        y pueden modificarse desde el navegador. Una autorización segura requiere
-        un backend. La eliminación se sincroniza entre pestañas del mismo origen;
-        otros navegadores o sesiones ya abiertas no se invalidan de forma confiable.
-      </p>
 
       {userToDelete && (
         <div
