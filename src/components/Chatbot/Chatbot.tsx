@@ -297,6 +297,8 @@ function Chatbot() {
                 onKeyDown={handleInputKeyDown}
                 placeholder="Escribí tu consulta..."
                 rows={1}
+                minLength={1}
+                maxLength={500}
                 aria-label="Escribí tu consulta..."
               />
               <button

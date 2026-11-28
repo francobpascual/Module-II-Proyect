@@ -21,6 +21,7 @@ function SearchBar({
         type="search"
         value={searchTerm}
         onChange={(event) => onSearchChange(event.target.value)}
+        maxLength={100}
         placeholder="Buscar videojuegos..."
         aria-label="Buscar videojuegos"
         className="w-full rounded-xl border border-zinc-700 bg-zinc-900 py-3 pl-12 pr-4 text-white outline-none focus:border-red-500"

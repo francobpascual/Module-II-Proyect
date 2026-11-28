@@ -104,6 +104,7 @@ function AdminUserManagement() {
           <input
             type="search"
             value={searchTerm}
+            maxLength={100}
             onChange={(event) => {
               setSearchTerm(event.target.value);
               setNotice("");

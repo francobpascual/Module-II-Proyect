@@ -17,6 +17,8 @@ const registrationSchema = z
     email: z
       .string()
       .trim()
+      .min(5, "El correo debe tener al menos 5 caracteres")
+      .max(254, "El correo no puede superar los 254 caracteres")
       .pipe(z.email("Ingresá un correo electrónico válido")),
     password: z
       .string()
@@ -26,7 +28,10 @@ const registrationSchema = z
       .regex(/[a-z]/, "Agregá al menos una minúscula")
       .regex(/[0-9]/, "Agregá al menos un número")
       .regex(/[^A-Za-z0-9]/, "Agregá al menos un carácter especial"),
-    confirmPassword: z.string().min(1, "Confirmá tu contraseña"),
+    confirmPassword: z
+      .string()
+      .min(8, "La confirmación debe tener al menos 8 caracteres")
+      .max(64, "La contraseña no puede superar los 64 caracteres"),
     termsAccepted: z.boolean().refine((accepted) => accepted, {
       message: "Debés aceptar los términos y condiciones",
     }),
@@ -44,7 +49,10 @@ const registrationSchema = z
 type RegistrationFormData = z.infer<typeof registrationSchema>;
 
 const passwordRequirements = [
-  { label: "8 caracteres", test: (value: string) => value.length >= 8 },
+  {
+    label: "Entre 8 y 64 caracteres",
+    test: (value: string) => value.length >= 8 && value.length <= 64,
+  },
   { label: "Una mayúscula", test: (value: string) => /[A-Z]/.test(value) },
   { label: "Una minúscula", test: (value: string) => /[a-z]/.test(value) },
   { label: "Un número", test: (value: string) => /[0-9]/.test(value) },
@@ -147,6 +155,8 @@ function RegisterPage() {
                 id="register-name"
                 autoComplete="name"
                 {...register("name")}
+                minLength={2}
+                maxLength={50}
                 aria-invalid={Boolean(errors.name)}
                 aria-describedby={errors.name ? "register-name-error" : undefined}
                 className="w-full rounded-lg border border-zinc-700 bg-zinc-800 py-3 pl-10 pr-3 outline-none transition focus:border-red-500"
@@ -174,6 +184,8 @@ function RegisterPage() {
                 type="email"
                 autoComplete="email"
                 {...register("email")}
+                minLength={5}
+                maxLength={254}
                 aria-invalid={Boolean(errors.email)}
                 aria-describedby={errors.email ? "register-email-error" : undefined}
                 className="w-full rounded-lg border border-zinc-700 bg-zinc-800 py-3 pl-10 pr-3 outline-none transition focus:border-red-500"
@@ -201,6 +213,8 @@ function RegisterPage() {
                 type={showPassword ? "text" : "password"}
                 autoComplete="new-password"
                 {...register("password")}
+                minLength={8}
+                maxLength={64}
                 aria-invalid={Boolean(errors.password)}
                 aria-describedby="password-requirements"
                 className="w-full rounded-lg border border-zinc-700 bg-zinc-800 py-3 pl-10 pr-12 outline-none transition focus:border-red-500"
@@ -250,6 +264,8 @@ function RegisterPage() {
                 type={showConfirmation ? "text" : "password"}
                 autoComplete="new-password"
                 {...register("confirmPassword")}
+                minLength={8}
+                maxLength={64}
                 aria-invalid={Boolean(errors.confirmPassword)}
                 aria-describedby={errors.confirmPassword ? "register-confirm-error" : undefined}
                 className="w-full rounded-lg border border-zinc-700 bg-zinc-800 py-3 pl-10 pr-12 outline-none transition focus:border-red-500"

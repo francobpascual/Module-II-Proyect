@@ -30,12 +30,14 @@ const hardwareRequirementsSchema = z.object({
   cpu: z
     .string()
     .trim()
-    .min(2, "Ingresá el procesador requerido"),
+    .min(2, "Ingresá el procesador requerido")
+    .max(100, "El procesador no puede superar los 100 caracteres"),
 
   gpu: z
     .string()
     .trim()
-    .min(2, "Ingresá la placa de video requerida"),
+    .min(2, "Ingresá la placa de video requerida")
+    .max(100, "La placa de video no puede superar los 100 caracteres"),
 
   ramGB: z
     .number({
@@ -54,7 +56,8 @@ const hardwareRequirementsSchema = z.object({
   os: z
     .string()
     .trim()
-    .min(2, "Ingresá el sistema operativo requerido"),
+    .min(2, "Ingresá el sistema operativo requerido")
+    .max(100, "El sistema operativo no puede superar los 100 caracteres"),
 });
 
 export const gameSchema = z
@@ -69,32 +72,38 @@ export const gameSchema = z
       .number({
         error: "Ingresá un precio válido",
       })
-      .min(0, "El precio no puede ser negativo"),
+      .min(0, "El precio no puede ser negativo")
+      .max(999999999, "El precio no puede superar los $999.999.999"),
 
     category: z
       .string()
       .trim()
-      .min(2, "Ingresá una categoría"),
+      .min(2, "Ingresá una categoría")
+      .max(50, "La categoría no puede superar los 50 caracteres"),
 
     image: z
       .string()
       .trim()
-      .min(1, "Ingresá la URL o ruta de la imagen"),
+      .min(1, "Ingresá la URL o ruta de la imagen")
+      .max(2048, "La ruta de la imagen no puede superar los 2048 caracteres"),
 
     description: z
       .string()
       .trim()
-      .min(10, "La descripción debe tener al menos 10 caracteres"),
+      .min(10, "La descripción debe tener al menos 10 caracteres")
+      .max(2000, "La descripción no puede superar los 2000 caracteres"),
 
     requirements: z
       .string()
       .trim()
-      .min(5, "Ingresá los requisitos del sistema"),
+      .min(5, "Ingresá los requisitos del sistema")
+      .max(2000, "Los requisitos no pueden superar los 2000 caracteres"),
 
     developer: z
       .string()
       .trim()
-      .min(2, "Ingresá el nombre del desarrollador"),
+      .min(2, "Ingresá el nombre del desarrollador")
+      .max(100, "El desarrollador no puede superar los 100 caracteres"),
 
     status: z.enum(["released", "upcoming"], {
       error: "Seleccioná el estado del videojuego",

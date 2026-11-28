@@ -5,7 +5,7 @@ export const checkoutSchema = z.object({
   cardholderName: z
     .string()
     .trim()
-    .min(1, "Ingresá el nombre y apellido del titular")
+    .min(5, "Ingresá nombre y apellido del titular")
     .refine(
       (value) =>
         value.split(/\s+/).filter((part) => part.length >= 2).length >= 2,
@@ -15,6 +15,8 @@ export const checkoutSchema = z.object({
 
   cardNumber: z
     .string()
+    .min(16, "El número de tarjeta debe tener 16 dígitos")
+    .max(16, "El número de tarjeta debe tener 16 dígitos")
     .regex(
       /^\d{16}$/,
       "El número de tarjeta debe tener 16 dígitos"
@@ -22,6 +24,8 @@ export const checkoutSchema = z.object({
 
   expirationDate: z
     .string()
+    .min(5, "Ingresá la fecha en formato MM/AA")
+    .max(5, "La fecha debe tener 5 caracteres")
     .regex(
       /^(0[1-9]|1[0-2])\/\d{2}$/,
       "Ingresá una fecha válida en formato MM/AA"
@@ -46,6 +50,8 @@ export const checkoutSchema = z.object({
 
   cvv: z
     .string()
+    .min(3, "El código de seguridad debe tener 3 dígitos")
+    .max(3, "El código de seguridad debe tener 3 dígitos")
     .regex(
       /^\d{3}$/,
       "El código de seguridad debe tener 3 dígitos"
