@@ -7,8 +7,16 @@ import { LockKeyhole, Mail, LogIn } from "lucide-react";
 import { useAuth } from "../../hooks/useAuth";
 
 const loginSchema = z.object({
-  email: z.email("Ingresá un correo electrónico válido"),
-  password: z.string().min(1, "Ingresá tu contraseña"),
+  email: z
+    .string()
+    .trim()
+    .min(5, "El correo debe tener al menos 5 caracteres")
+    .max(254, "El correo no puede superar los 254 caracteres")
+    .pipe(z.email("Ingresá un correo electrónico válido")),
+  password: z
+    .string()
+    .min(1, "Ingresá tu contraseña")
+    .max(64, "La contraseña no puede superar los 64 caracteres"),
 });
 
 type LoginFormData = z.infer<typeof loginSchema>;
@@ -95,6 +103,8 @@ function LoginPage() {
                 placeholder="correo@ejemplo.com"
                 autoComplete="email"
                 {...register("email")}
+                minLength={5}
+                maxLength={254}
                 className="w-full rounded-lg border border-zinc-700 bg-zinc-800 py-3 pl-10 pr-3 outline-none transition focus:border-red-500"
               />
             </div>
@@ -126,6 +136,8 @@ function LoginPage() {
                 placeholder="Ingresá tu contraseña"
                 autoComplete="current-password"
                 {...register("password")}
+                minLength={1}
+                maxLength={64}
                 className="w-full rounded-lg border border-zinc-700 bg-zinc-800 py-3 pl-10 pr-3 outline-none transition focus:border-red-500"
               />
             </div>

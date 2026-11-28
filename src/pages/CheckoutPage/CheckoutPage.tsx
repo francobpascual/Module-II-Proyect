@@ -216,6 +216,7 @@ export default function CheckoutPage() {
                   id="cardholderName"
                   type="text"
                   placeholder="Nombre y apellido"
+                  minLength={5}
                   maxLength={100}
                   aria-invalid={!!errors.cardholderName}
                   {...register("cardholderName")}
@@ -236,6 +237,7 @@ export default function CheckoutPage() {
                     id="cardNumber"
                     type="text"
                     inputMode="numeric"
+                    minLength={16}
                     maxLength={16}
                     placeholder="0000000000000000"
                     aria-invalid={!!errors.cardNumber}
@@ -264,6 +266,7 @@ export default function CheckoutPage() {
                     id="expirationDate"
                     type="text"
                     inputMode="numeric"
+                    minLength={5}
                     maxLength={5}
                     placeholder="MM/AA"
                     aria-invalid={!!errors.expirationDate}
@@ -296,6 +299,7 @@ export default function CheckoutPage() {
                       id="cvv"
                       type="text"
                       inputMode="numeric"
+                      minLength={3}
                       maxLength={3}
                       placeholder="CVV"
                       aria-invalid={!!errors.cvv}

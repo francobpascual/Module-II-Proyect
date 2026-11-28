@@ -189,6 +189,8 @@ function GameForm() {
               {...register(
                 `systemRequirements.${level}.cpu`
               )}
+              minLength={2}
+              maxLength={100}
               className={inputClassName}
             />
 
@@ -214,6 +216,8 @@ function GameForm() {
               {...register(
                 `systemRequirements.${level}.gpu`
               )}
+              minLength={2}
+              maxLength={100}
               className={inputClassName}
             />
 
@@ -297,6 +301,8 @@ function GameForm() {
               {...register(
                 `systemRequirements.${level}.os`
               )}
+              minLength={2}
+              maxLength={100}
               className={inputClassName}
             />
 
@@ -378,6 +384,8 @@ function GameForm() {
                 type="text"
                 placeholder="Ej: Elden Ring"
                 {...register("title")}
+                minLength={2}
+                maxLength={100}
                 className={inputClassName}
               />
 
@@ -401,6 +409,7 @@ function GameForm() {
                   id="price"
                   type="number"
                   min="0"
+                  max="999999999"
                   step="0.01"
                   {...register("price", {
                     valueAsNumber: true,
@@ -428,6 +437,8 @@ function GameForm() {
                   type="text"
                   placeholder="Ej: RPG"
                   {...register("category")}
+                  minLength={2}
+                  maxLength={50}
                   className={inputClassName}
                 />
 
@@ -452,6 +463,8 @@ function GameForm() {
                 type="text"
                 placeholder="Ej: /images/elden-ring.jpg"
                 {...register("image")}
+                minLength={1}
+                maxLength={2048}
                 className={inputClassName}
               />
 
@@ -562,6 +575,8 @@ function GameForm() {
                 rows={4}
                 placeholder="Describí el videojuego..."
                 {...register("description")}
+                minLength={10}
+                maxLength={2000}
                 className={inputClassName}
               />
 
@@ -585,6 +600,8 @@ function GameForm() {
                 rows={3}
                 placeholder="Ej: Windows 10, 16 GB RAM..."
                 {...register("requirements")}
+                minLength={5}
+                maxLength={2000}
                 className={inputClassName}
               />
 
@@ -675,6 +692,8 @@ function GameForm() {
                 type="text"
                 placeholder="Ej: FromSoftware"
                 {...register("developer")}
+                minLength={2}
+                maxLength={100}
                 className={inputClassName}
               />
 
